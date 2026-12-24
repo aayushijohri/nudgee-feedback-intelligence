@@ -58,7 +58,7 @@ flowchart LR
 
 ---
 
-## 4. Prompt Engineering *(JD Question 1: How I prompted the model)*
+## 4. Prompt Engineering *
 
 The active prompt is [`backend/prompts/feedback_extraction_v2.md`](backend/prompts/feedback_extraction_v2.md) (the original `feedback_extraction_v1.md` is retained in `backend/prompts/` to preserve prompt-iteration history).
 
@@ -132,7 +132,7 @@ The active prompt is [`backend/prompts/feedback_extraction_v2.md`](backend/promp
 
 ---
 
-## 7. What I Would Do With Another Week *(JD Question 3)*
+## 7. What I Would Do With Another Week 
 
 **Immediate priorities**
 1. **Live evaluation suite** — run the 52-case corpus (plus real anonymized agency threads) against Groq and Gemini side-by-side to measure true end-to-end extraction precision/recall and latency.
@@ -246,16 +246,3 @@ Errors return structured JSON (`error_code`, `message`, `details`, `attempted_pr
 > **Important honesty note**: Deterministic gold-event resolver accuracy (`100.0%`) measures the Python state machine given accurate atomic events — it does **not** mean live LLM extraction is 100% accurate. A live 52-case head-to-head comparison between Groq and Gemini has **not** been completed.
 
 ---
-
-## 13. Vercel Deployment Guide (Not Yet Deployed)
-
-Two separate Vercel projects keep deployment simple and avoid Next.js migration:
-
-1. **Backend project**
-   - Root Directory: `backend` (`backend/vercel.json` routes `/(.*)` to `app/main.py`).
-   - Environment Variables: `GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-120b`, `GEMINI_FALLBACK_ENABLED=false`, `CORS_ORIGINS=https://<your-frontend-domain>.vercel.app`.
-2. **Frontend project**
-   - Root Directory: `frontend` (`frontend/vercel.json` configures Vite build → `dist` + SPA rewrite fallback).
-   - Environment Variable: `VITE_API_BASE_URL=https://<your-backend-domain>.vercel.app`.
-
-Additional walkthrough notes for a 30-minute technical review are in [`CODE_WALKTHROUGH.md`](CODE_WALKTHROUGH.md).
