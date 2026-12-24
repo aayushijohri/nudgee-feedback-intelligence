@@ -1,8 +1,12 @@
-# Environment files
+# Environment files & secrets
 .env
-.env.local
+.env.*
+!.env.example
 backend/.env
 frontend/.env
+
+# Vercel
+.vercel
 
 # Python
 __pycache__/
@@ -18,4 +22,5 @@ build/
 # Node / Frontend
 node_modules/
 frontend/dist/
+*.tsbuildinfo
 *.log

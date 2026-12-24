@@ -1,0 +1,770 @@
+[
+  {
+    "id": "eval_01",
+    "category": "straightforward_approval",
+    "transcript": "[Mon 10:00] Client: Looks great, approved!",
+    "gold_events": [{"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Client approved."}],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approved",
+    "expected_is_final_approved": true,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_02",
+    "category": "straightforward_approval",
+    "transcript": "[Mon 10:05] Brand Manager: Finalised and good to go for posting.",
+    "gold_events": [{"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Brand manager approved."}],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approved",
+    "expected_is_final_approved": true,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_03",
+    "category": "straightforward_approval",
+    "transcript": "[Tue 11:00] CMO: v2 looks perfect, approved to ship.",
+    "gold_events": [{"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "CMO approved v2.", "content_version": "v2"}],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approved",
+    "expected_is_final_approved": true,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_04",
+    "category": "straightforward_approval",
+    "transcript": "[Tue 12:10] Client: Ship it!",
+    "gold_events": [{"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Client said ship it."}],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approved",
+    "expected_is_final_approved": true,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_05",
+    "category": "multi_edit",
+    "transcript": "[Mon 10:00] Client: logo thoda bada karo\n[Mon 10:02] Client: make the caption bold\n[Mon 10:04] Client: end card colour should be dark green",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Increase logo size.", "summary": "Bigger logo."},
+      {"source_message_id": "msg_2", "target": "caption", "target_label": "Caption", "event_type": "request", "instruction": "Make caption text bold.", "summary": "Bold caption."},
+      {"source_message_id": "msg_3", "target": "end_card", "target_label": "End card", "event_type": "request", "instruction": "Change end card colour to dark green.", "summary": "Dark green end card."}
+    ],
+    "expected_active_targets": ["caption", "end_card", "logo"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_06",
+    "category": "multi_edit",
+    "transcript": "[Mon 09:30] Client: add subtitles for the whole reel and trim 2 seconds from the intro",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "subtitles", "target_label": "Subtitles", "event_type": "request", "instruction": "Add subtitles for the full reel.", "summary": "Add subtitles."},
+      {"source_message_id": "msg_1", "target": "intro", "target_label": "Intro", "event_type": "request", "instruction": "Trim 2 seconds from the intro.", "summary": "Trim intro."}
+    ],
+    "expected_active_targets": ["intro", "subtitles"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_07",
+    "category": "multi_edit",
+    "transcript": "[Mon 11:00] Client: swap the background music to acoustic guitar\n[Mon 11:02] Client: also brighten the color grading slightly",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "music", "target_label": "Music", "event_type": "request", "instruction": "Swap background music to acoustic guitar.", "summary": "Acoustic music."},
+      {"source_message_id": "msg_2", "target": "color_grading", "target_label": "Color grading", "event_type": "request", "instruction": "Brighten color grading slightly.", "summary": "Brighter grade."}
+    ],
+    "expected_active_targets": ["color_grading", "music"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_08",
+    "category": "multi_edit",
+    "transcript": "[Mon 12:00] Client: fix the CTA button text to Shop Now\n[Mon 12:01] Client: increase voiceover clarity",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "cta", "target_label": "CTA", "event_type": "request", "instruction": "Change CTA button text to 'Shop Now'.", "summary": "CTA text."},
+      {"source_message_id": "msg_2", "target": "voiceover", "target_label": "Voiceover", "event_type": "request", "instruction": "Increase voiceover clarity.", "summary": "Clearer VO."}
+    ],
+    "expected_active_targets": ["cta", "voiceover"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_09",
+    "category": "multi_edit",
+    "transcript": "[Mon 15:00] Client: update thumbnail frame to 0:03\n[Mon 15:01] Client: slow down pacing on the product reveal",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "thumbnail", "target_label": "Thumbnail", "event_type": "request", "instruction": "Set thumbnail frame to 0:03.", "summary": "Thumbnail."},
+      {"source_message_id": "msg_2", "target": "pacing", "target_label": "Pacing", "event_type": "request", "instruction": "Slow down pacing on product reveal.", "summary": "Slower pacing."}
+    ],
+    "expected_active_targets": ["pacing", "thumbnail"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_10",
+    "category": "reversal",
+    "transcript": "[Mon 10:00] Client: music is too loud\n[Mon 10:15] Client: actually music is fine, keep it as is",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "music", "target_label": "Music", "event_type": "request", "instruction": "Lower music volume.", "summary": "Too loud."},
+      {"source_message_id": "msg_2", "target": "music", "target_label": "Music", "event_type": "withdrawal", "summary": "Music is fine, keep as is."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": ["music"],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_11",
+    "category": "reversal",
+    "transcript": "[Mon 10:00] Client: remove the logo from top corner\n[Mon 10:08] Client: never mind, keep the logo",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Remove logo from top corner.", "summary": "Remove logo."},
+      {"source_message_id": "msg_2", "target": "logo", "target_label": "Logo", "event_type": "withdrawal", "summary": "Keep logo."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": ["logo"],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_12",
+    "category": "reversal",
+    "transcript": "[Mon 10:00] Client: change caption font to serif\n[Mon 10:20] Client: skip that caption change, current font is good\n[Mon 10:25] Client: approved!",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "caption", "target_label": "Caption", "event_type": "request", "instruction": "Change caption font to serif.", "summary": "Serif font."},
+      {"source_message_id": "msg_2", "target": "caption", "target_label": "Caption", "event_type": "withdrawal", "summary": "Keep current caption font."},
+      {"source_message_id": "msg_3", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Approved."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": ["caption"],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approved",
+    "expected_is_final_approved": true,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_13",
+    "category": "reversal",
+    "transcript": "[Mon 10:00] Client: voiceover kam karo\n[Mon 10:05] Client: rehne do, voiceover theek hai",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "voiceover", "target_label": "Voiceover", "event_type": "request", "instruction": "Lower voiceover volume.", "summary": "Lower VO."},
+      {"source_message_id": "msg_2", "target": "voiceover", "target_label": "Voiceover", "event_type": "withdrawal", "summary": "Voiceover is fine, keep as is."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": ["voiceover"],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_14",
+    "category": "reversal",
+    "transcript": "[Mon 11:00] Client: cut the end card shorter\n[Mon 11:30] Client: ignore that, leave end card as is\n[Mon 11:31] Client: increase logo size",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "end_card", "target_label": "End card", "event_type": "request", "instruction": "Shorten end card.", "summary": "Shorter end card."},
+      {"source_message_id": "msg_2", "target": "end_card", "target_label": "End card", "event_type": "withdrawal", "summary": "Leave end card as is."},
+      {"source_message_id": "msg_3", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Increase logo size.", "summary": "Bigger logo."}
+    ],
+    "expected_active_targets": ["logo"],
+    "expected_withdrawn_targets": ["end_card"],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_15",
+    "category": "revision",
+    "transcript": "[Mon 10:00] Client: offer date should be 14th\n[Mon 10:05] Client: actually make it 16th instead",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "caption", "target_label": "Caption", "event_type": "request", "instruction": "Set offer date to 14th.", "summary": "14th."},
+      {"source_message_id": "msg_2", "target": "caption", "target_label": "Caption", "event_type": "revision", "instruction": "Set offer date to 16th.", "summary": "Revised to 16th."}
+    ],
+    "expected_active_targets": ["caption"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_16",
+    "category": "revision",
+    "transcript": "[Mon 10:00] Client: change end card to blue\n[Mon 10:10] Client: sorry, update it to forest green\n[Mon 10:15] Client: actually switch to brand green #245C46",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "end_card", "target_label": "End card", "event_type": "request", "instruction": "Change end card to blue.", "summary": "Blue."},
+      {"source_message_id": "msg_2", "target": "end_card", "target_label": "End card", "event_type": "revision", "instruction": "Change end card to forest green.", "summary": "Forest green."},
+      {"source_message_id": "msg_3", "target": "end_card", "target_label": "End card", "event_type": "revision", "instruction": "Change end card to #245C46.", "summary": "Brand green."}
+    ],
+    "expected_active_targets": ["end_card"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_17",
+    "category": "genuine_contradiction",
+    "transcript": "[Mon 10:00] Client: use fast upbeat hip-hop music\n[Mon 10:04] Marketing Lead: keep the music slow and acoustic",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "music", "target_label": "Music", "event_type": "request", "instruction": "Use fast upbeat hip-hop music.", "summary": "Upbeat."},
+      {"source_message_id": "msg_2", "target": "music", "target_label": "Music", "event_type": "request", "instruction": "Keep music slow and acoustic.", "summary": "Slow."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": ["music"],
+    "expected_approval_status": "conflicting_instructions",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_18",
+    "category": "genuine_contradiction",
+    "transcript": "[Mon 10:00] Client: put the logo on the top left\n[Mon 10:02] Brand Manager: move the logo to bottom right",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Place logo top left.", "summary": "Top left."},
+      {"source_message_id": "msg_2", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Move logo to bottom right.", "summary": "Bottom right."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": ["logo"],
+    "expected_approval_status": "conflicting_instructions",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_19",
+    "category": "genuine_contradiction",
+    "transcript": "[Mon 10:00] Client: remove all subtitles\n[Mon 10:03] Client: make the subtitles bigger and yellow",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "subtitles", "target_label": "Subtitles", "event_type": "request", "instruction": "Remove all subtitles.", "summary": "Remove."},
+      {"source_message_id": "msg_2", "target": "subtitles", "target_label": "Subtitles", "event_type": "contradiction", "instruction": "Make subtitles bigger and yellow.", "summary": "Bigger yellow."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": ["subtitles"],
+    "expected_approval_status": "conflicting_instructions",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_20",
+    "category": "genuine_contradiction",
+    "transcript": "[Mon 10:00] Client: make the reel shorter under 15s\n[Mon 10:04] Founder: keep the full 30s cut",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "pacing", "target_label": "Pacing", "event_type": "request", "instruction": "Trim reel to under 15s.", "summary": "15s."},
+      {"source_message_id": "msg_2", "target": "pacing", "target_label": "Pacing", "event_type": "request", "instruction": "Keep full 30s cut.", "summary": "30s."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": ["pacing"],
+    "expected_approval_status": "conflicting_instructions",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_21",
+    "category": "genuine_contradiction",
+    "transcript": "[Tue 09:00] Client: approved!\n[Tue 09:01] Client: make CTA red\n[Tue 09:02] Marketing Lead: keep CTA blue",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Approved."},
+      {"source_message_id": "msg_2", "target": "cta", "target_label": "CTA", "event_type": "request", "instruction": "Make CTA red.", "summary": "Red."},
+      {"source_message_id": "msg_3", "target": "cta", "target_label": "CTA", "event_type": "request", "instruction": "Keep CTA blue.", "summary": "Blue."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": ["cta"],
+    "expected_approval_status": "conflicting_instructions",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_22",
+    "category": "conditional_approval",
+    "transcript": "[Tue 09:10] Client: approved. just change the end card colour to brand green",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Conditional approval."},
+      {"source_message_id": "msg_1", "target": "end_card", "target_label": "End card", "event_type": "request", "instruction": "Change end-card colour to brand green.", "summary": "Brand green."}
+    ],
+    "expected_active_targets": ["end_card"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "conditional_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_23",
+    "category": "conditional_approval",
+    "transcript": "[Mon 10:02] Client: logo thoda bada karo\n[Mon 10:03] Client: and the music is too loud\n[Mon 14:30] Client: actually music is fine, keep it as is\n[Mon 14:31] Client: caption mein offer date galat hai, it's 15th not 12th\n[Tue 09:10] Client: approved. just change the end card colour to brand green",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Increase the logo size.", "summary": "Bigger logo."},
+      {"source_message_id": "msg_2", "target": "music", "target_label": "Music", "event_type": "request", "instruction": "Lower the music volume.", "summary": "Too loud."},
+      {"source_message_id": "msg_3", "target": "music", "target_label": "Music", "event_type": "withdrawal", "summary": "Music is fine."},
+      {"source_message_id": "msg_4", "target": "caption", "target_label": "Caption", "event_type": "request", "instruction": "Correct caption offer date from 12th to 15th.", "summary": "Offer date."},
+      {"source_message_id": "msg_5", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Approval."},
+      {"source_message_id": "msg_5", "target": "end_card", "target_label": "End card", "event_type": "request", "instruction": "Change end-card colour to brand green.", "summary": "End card."}
+    ],
+    "expected_active_targets": ["caption", "end_card", "logo"],
+    "expected_withdrawn_targets": ["music"],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "conditional_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_24",
+    "category": "conditional_approval",
+    "transcript": "[Tue 10:00] Brand Lead: looks good to go once you fix the caption typo",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Conditional approval."},
+      {"source_message_id": "msg_1", "target": "caption", "target_label": "Caption", "event_type": "request", "instruction": "Fix caption typo.", "summary": "Typo."}
+    ],
+    "expected_active_targets": ["caption"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "conditional_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_25",
+    "category": "conditional_approval",
+    "transcript": "[Mon 10:00] Client: increase logo size\n[Mon 10:15] Client: overall looks good!",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Increase logo size.", "summary": "Logo."},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Looks good."}
+    ],
+    "expected_active_targets": ["logo"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "conditional_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_26",
+    "category": "approval_withdrawn",
+    "transcript": "[Tue 09:00] Client: approved!\n[Tue 09:05] Client: oh wait, change the CTA button colour to yellow",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Approved."},
+      {"source_message_id": "msg_2", "target": "cta", "target_label": "CTA", "event_type": "request", "instruction": "Change CTA button colour to yellow.", "summary": "CTA yellow."}
+    ],
+    "expected_active_targets": ["cta"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approval_withdrawn",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_27",
+    "category": "approval_withdrawn",
+    "transcript": "[Tue 09:00] Client: looks great, approved!\n[Tue 09:06] Client: hold on, don't approve yet",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Approved."},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "approval_withdrawal", "summary": "Approval paused."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approval_withdrawn",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_28",
+    "category": "approval_withdrawn",
+    "transcript": "[Tue 09:00] Brand Manager: good to go\n[Tue 09:12] Brand Manager: retract approval, legal needs to check captions",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Good to go."},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "approval_withdrawal", "summary": "Retracted approval."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approval_withdrawn",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_29",
+    "category": "approval_withdrawn",
+    "transcript": "[Tue 09:00] Client: approved\n[Tue 09:20] Client: please change the intro hook clip",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Approved."},
+      {"source_message_id": "msg_2", "target": "intro", "target_label": "Intro", "event_type": "request", "instruction": "Change the intro hook clip.", "summary": "Intro hook."}
+    ],
+    "expected_active_targets": ["intro"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approval_withdrawn",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_30",
+    "category": "multiple_speakers",
+    "transcript": "[Tue 09:00] Video Editor: v2 is approved from my end",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Editor approved.", "content_version": "v2"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_31",
+    "category": "multiple_speakers",
+    "transcript": "[Tue 09:00] Agency AM: looks good to go, ready to publish!",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Agency AM approved."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_32",
+    "category": "multiple_speakers",
+    "transcript": "[Tue 09:00] Rahul: approved!",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Unknown speaker approved."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_33",
+    "category": "multiple_speakers",
+    "transcript": "[Tue 09:00] Agency AM: looks ready\n[Tue 09:05] Client: confirmed, approved!",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Agency said ready."},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Client confirmed approval."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approved",
+    "expected_is_final_approved": true,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_34",
+    "category": "multiple_speakers",
+    "transcript": "[Tue 09:00] Account Manager: make the logo slightly smaller\n[Tue 09:02] Client: no wait, logo is fine keep as is",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Make logo slightly smaller.", "summary": "Smaller logo."},
+      {"source_message_id": "msg_2", "target": "logo", "target_label": "Logo", "event_type": "withdrawal", "summary": "Keep logo as is."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": ["logo"],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_35",
+    "category": "ambiguous",
+    "transcript": "[Mon 11:00] Client: intro vibe doesn't feel right, make it punchier",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "intro", "target_label": "Intro", "event_type": "ambiguous", "summary": "Vague intro feedback.", "requires_clarification": true, "clarification_question": "What should change in the intro?"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_36",
+    "category": "ambiguous",
+    "transcript": "[Mon 11:05] Client: something feels off, make it better",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "ambiguous", "summary": "Vague feedback.", "requires_clarification": true, "clarification_question": "Which part feels off?"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_37",
+    "category": "ambiguous",
+    "transcript": "[Mon 11:10] Client: maybe approved? i think it looks okayish",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Hedged approval.", "requires_clarification": true, "clarification_question": "Is this final approval?"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_38",
+    "category": "ambiguous",
+    "transcript": "[Mon 11:15] Client: kuch missing lag raha hai end card mein",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "end_card", "target_label": "End card", "event_type": "ambiguous", "summary": "Feels like something is missing in end card.", "requires_clarification": true, "clarification_question": "What element is missing from the end card?"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_39",
+    "category": "hinglish",
+    "transcript": "[Mon 10:00] Client: logo chhota karo aur music kam karo",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Decrease logo size.", "summary": "Smaller logo."},
+      {"source_message_id": "msg_1", "target": "music", "target_label": "Music", "event_type": "request", "instruction": "Lower music volume.", "summary": "Lower music."}
+    ],
+    "expected_active_targets": ["logo", "music"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_40",
+    "category": "hinglish",
+    "transcript": "[Mon 10:05] Client: caption hata do, zaroorat nahi hai",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "caption", "target_label": "Caption", "event_type": "request", "instruction": "Remove caption.", "summary": "Remove caption."}
+    ],
+    "expected_active_targets": ["caption"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_41",
+    "category": "hinglish",
+    "transcript": "[Mon 10:10] Client: thoda better banao intro ko",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "intro", "target_label": "Intro", "event_type": "ambiguous", "summary": "Make intro a bit better.", "requires_clarification": true, "clarification_question": "What specific change would make the intro better?"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_42",
+    "category": "hinglish",
+    "transcript": "[Mon 10:15] Client: offer date galat hai, 20th nahi 22nd hai",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "caption", "target_label": "Caption", "event_type": "request", "instruction": "Correct caption offer date from 20th to 22nd.", "summary": "Fix date."}
+    ],
+    "expected_active_targets": ["caption"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_43",
+    "category": "repeated_instruction",
+    "transcript": "[Mon 10:00] Client: increase the logo size\n[Mon 10:05] Client: increase the logo size",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Increase the logo size.", "summary": "Bigger logo."},
+      {"source_message_id": "msg_2", "target": "logo", "target_label": "Logo", "event_type": "request", "instruction": "Increase the logo size.", "summary": "Repeated request."}
+    ],
+    "expected_active_targets": ["logo"],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "changes_requested",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_44",
+    "category": "repeated_instruction",
+    "transcript": "[Mon 10:00] Client: lower music volume\n[Mon 10:03] Client: lower music volume\n[Mon 10:10] Client: actually keep music as is",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "music", "target_label": "Music", "event_type": "request", "instruction": "Lower music volume.", "summary": "Lower volume."},
+      {"source_message_id": "msg_2", "target": "music", "target_label": "Music", "event_type": "request", "instruction": "Lower music volume.", "summary": "Repeated."},
+      {"source_message_id": "msg_3", "target": "music", "target_label": "Music", "event_type": "withdrawal", "summary": "Keep as is."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": ["music"],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_45",
+    "category": "version_boundary",
+    "transcript": "[Mon 10:00] Client: v1 approved!\n[Tue 10:00] Agency AM: uploaded v2",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "v1 approved.", "content_version": "v1"},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "v2 uploaded.", "content_version": "v2"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_46",
+    "category": "version_boundary",
+    "transcript": "[Mon 10:00] Client: v1 approved\n[Tue 10:00] Agency AM: uploaded v2\n[Tue 10:05] Client: v2 approved!",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "v1 approved.", "content_version": "v1"},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "v2 uploaded.", "content_version": "v2"},
+      {"source_message_id": "msg_3", "target": "general", "target_label": "General", "event_type": "approval", "summary": "v2 approved.", "content_version": "v2"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "approved",
+    "expected_is_final_approved": true,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_47",
+    "category": "version_boundary",
+    "transcript": "[Mon 10:00] Client: version 2 approved\n[Tue 10:00] Agency AM: uploaded cut 3 for review",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "v2 approved.", "content_version": "v2"},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "v3 uploaded.", "content_version": "v3"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_48",
+    "category": "missing_version",
+    "transcript": "[Mon 10:00] Client: approved!\n[Mon 10:05] Agency AM: sharing v1 and v2 links",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "approval", "summary": "Approval without version."},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "v1 link.", "content_version": "v1"},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "v2 link.", "content_version": "v2"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_49",
+    "category": "missing_context",
+    "transcript": "[Mon 10:00] Client: keep that as is",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "ambiguous", "summary": "Unclear target.", "requires_clarification": true, "unclear_reference": true, "clarification_question": "Which item should be kept as is?"}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_50",
+    "category": "missing_context",
+    "transcript": "[Mon 10:00] Client: change it back like before",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "request", "instruction": "Revert referenced item.", "summary": "Revert item.", "confidence": 0.45, "unclear_reference": true}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "unresolved_ambiguous",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": true
+  },
+  {
+    "id": "eval_51",
+    "category": "non_feedback",
+    "transcript": "[Mon 10:00] Client: Hi, checking the reel tonight.\n[Mon 10:02] Agency AM: Sounds good, let us know!",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "Will review tonight."},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "Acknowledged."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  },
+  {
+    "id": "eval_52",
+    "category": "non_feedback",
+    "transcript": "[Mon 10:00] Client: Thanks for sending!\n[Mon 10:01] Client: Can we hop on a call at 5pm?",
+    "gold_events": [
+      {"source_message_id": "msg_1", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "Thanks."},
+      {"source_message_id": "msg_2", "target": "general", "target_label": "General", "event_type": "non_feedback", "summary": "Scheduling call."}
+    ],
+    "expected_active_targets": [],
+    "expected_withdrawn_targets": [],
+    "expected_contradiction_targets": [],
+    "expected_approval_status": "pending_approval",
+    "expected_is_final_approved": false,
+    "expected_needs_human_review": false
+  }
+]

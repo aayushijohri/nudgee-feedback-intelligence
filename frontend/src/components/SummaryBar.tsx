@@ -1,64 +1,102 @@
-import type { SummaryCounts } from "../types";
+import { CheckCircle2, Info } from "lucide-react";
+import type { ApprovalStatusDetail, SummaryCounts } from "../types";
 
 interface SummaryBarProps {
   summary: SummaryCounts;
+  actionableCount: number;
+  reviewFlagCount: number;
+  contradictionCount: number;
   needsHumanReview: boolean;
+  detectedVersions: string[];
+  approval: ApprovalStatusDetail;
 }
 
-export function SummaryBar({ summary, needsHumanReview }: SummaryBarProps) {
-  const stats = [
-    { label: "Messages", value: summary.total_messages, tone: "text-slate-900" },
-    { label: "Active Edits", value: summary.active_changes, tone: "text-indigo-700" },
-    { label: "Withdrawn", value: summary.withdrawn_requests, tone: "text-slate-700" },
-    { label: "Revisions", value: summary.revisions, tone: "text-slate-700" },
-    {
-      label: "Contradictions",
-      value: summary.contradictions,
-      tone: summary.contradictions > 0 ? "text-rose-700" : "text-slate-700",
-    },
-    {
-      label: "Ambiguities",
-      value: summary.ambiguities,
-      tone: summary.ambiguities > 0 ? "text-rose-700" : "text-slate-700",
-    },
-    {
-      label: "Flags",
-      value: summary.total_flags,
-      tone: summary.total_flags > 0 ? "text-amber-700" : "text-slate-700",
-    },
+export function SummaryBar({
+  summary,
+  actionableCount,
+  reviewFlagCount,
+  contradictionCount,
+  needsHumanReview,
+  detectedVersions,
+  approval,
+}: SummaryBarProps) {
+  const shortApproval = approval.is_final_approved
+    ? "Approved"
+    : approval.status === "conditional_approval"
+      ? "Conditional"
+      : approval.status === "approval_withdrawn"
+        ? "On Hold"
+        : approval.status === "conflicting_instructions"
+          ? "Conflicting"
+          : approval.status === "unresolved_ambiguous"
+            ? "Needs Review"
+            : approval.status === "changes_requested"
+              ? "Changes Open"
+              : "Pending";
+
+  const metrics = [
+    { label: "Messages", value: summary.total_messages },
+    { label: "Active edits", value: actionableCount },
+    { label: "Withdrawn", value: summary.withdrawn_requests },
+    { label: "Revisions", value: summary.revisions },
+    { label: "Contradictions", value: contradictionCount },
+    { label: "Ambiguities", value: summary.ambiguities },
+    { label: "Review flags", value: reviewFlagCount },
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-        {stats.map((stat) => (
-          <div key={stat.label} className="rounded-lg bg-slate-50 px-3 py-2">
-            <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-              {stat.label}
-            </div>
-            <div className={`mt-0.5 text-lg font-semibold tabular-nums ${stat.tone}`}>
-              {stat.value}
-            </div>
+    <section
+      aria-label="Analysis summary"
+      className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-sage px-4 py-3"
+    >
+      <div className="flex min-w-0 items-center gap-3">
+        <div
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
+            needsHumanReview ? "bg-champagne text-ink border border-line" : "bg-forest text-surface"
+          }`}
+        >
+          {needsHumanReview ? (
+            <Info className="h-4 w-4" />
+          ) : (
+            <CheckCircle2 className="h-4 w-4" />
+          )}
+        </div>
+        <div className="min-w-0">
+          <div className="text-sm font-semibold text-ink">
+            {needsHumanReview ? "Review Required" : "Analysis Processed"}
           </div>
-        ))}
+          <p className="truncate text-xs text-muted">
+            {needsHumanReview
+              ? "Unresolved items require confirmation before final approval."
+              : "Feedback extracted, conflicts resolved, and editor changes generated."}
+            {detectedVersions.length > 0 ? ` · ${detectedVersions.join(", ")}` : ""}
+          </p>
+        </div>
+      </div>
 
-        <div className="rounded-lg bg-slate-50 px-3 py-2">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-            Review Gate
-          </div>
-          <div className="mt-1">
-            {needsHumanReview ? (
-              <span className="inline-flex items-center rounded-md bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-800">
-                Needs Review
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-line lg:border-l lg:pl-4">
+          {metrics.map((m) => (
+            <div key={m.label} className="flex flex-col items-start">
+              <span className="font-mono text-sm font-semibold leading-tight tabular-nums text-ink">
+                {m.value}
               </span>
-            ) : (
-              <span className="inline-flex items-center rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">
-                Clear to Edit
-              </span>
-            )}
+              <span className="text-[11px] leading-tight text-muted">{m.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs ${
+            approval.is_final_approved ? "bg-surface text-forest" : "bg-champagne text-ink"
+          }`}
+        >
+          <div className="leading-tight">
+            <div className="text-[10px] text-muted">Approval</div>
+            <div className="font-semibold">{shortApproval}</div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

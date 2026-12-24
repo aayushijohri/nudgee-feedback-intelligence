@@ -1,10 +1,10 @@
-"""Deterministic WhatsApp transcript parser preserving chronological order and raw messages."""
+"""Deterministic WhatsApp transcript parser preserving chronological order, speaker authority, and version cues."""
 
 from __future__ import annotations
 
 import re
 
-from app.schemas import ParsedMessage
+from app.schemas import ParsedMessage, SpeakerRole
 
 MAX_TRANSCRIPT_CHARS = 50_000
 
@@ -26,9 +26,77 @@ _SPEAKER_FIRST_PATTERN = re.compile(
     r"^(?P<speaker>[^\[\n:]+?)\s*\[(?P<timestamp>[^\]]+)\]\s*:\s*(?P<text>.*)$"
 )
 
+# Explicit role keywords matched conservatively against speaker name.
+_EDITOR_ROLE_RE = re.compile(
+    r"\b(editor|video\s*editor|post\s*production|colorist|colourist|motion\s*designer|vfx|cut\s*team)\b",
+    re.IGNORECASE,
+)
+_AGENCY_ROLE_RE = re.compile(
+    r"\b(agency|account\s*manager|account\s*lead|am|producer|pm|project\s*manager|strategist|nudgee|creative\s*team|team)\b",
+    re.IGNORECASE,
+)
+_CLIENT_ROLE_RE = re.compile(
+    r"\b(client|brand\s*(?:manager|lead|owner|head)?|founder|ceo|cmo|marketing\s*(?:lead|head|manager|director)?|owner|stakeholder)\b",
+    re.IGNORECASE,
+)
+
+# Explicit content version mentions (e.g. "v1", "v2", "version 3", "cut 2", "draft 4", "reel v2")
+_VERSION_RE = re.compile(
+    r"\b(?:version|ver|cut|draft|edit|rev(?:ision)?)\s*[-_#]?\s*(\d{1,2})\b|\bv(\d{1,2})\b",
+    re.IGNORECASE,
+)
+
 
 class TranscriptParseError(ValueError):
     """Raised when the input transcript cannot be parsed as a valid conversation."""
+
+
+def classify_speaker_role(speaker: str) -> tuple[SpeakerRole, bool]:
+    """Conservatively infer speaker role and approval authority from explicit speaker labels.
+
+    Only unambiguous client-side roles receive `has_approval_authority=True`.
+    Ambiguous names (e.g. bare first names like "Rahul" or "Priya") default to
+    `("unknown", False)` so the system never invents approval authority.
+    """
+    cleaned = speaker.strip()
+    if not cleaned:
+        return "unknown", False
+
+    # Check explicit non-client roles first so "Client Editor" does not accidentally get authority.
+    if _EDITOR_ROLE_RE.search(cleaned):
+        return "editor", False
+    if _AGENCY_ROLE_RE.search(cleaned):
+        return "agency", False
+    if _CLIENT_ROLE_RE.search(cleaned):
+        return "client", True
+
+    return "unknown", False
+
+
+def detect_content_version(text: str) -> str | None:
+    """Detect an explicit content version marker (e.g. 'v2', 'version 3', 'cut 2').
+
+    Returns None when no explicit version is mentioned; never fabricates versions.
+    """
+    matches = list(_VERSION_RE.finditer(text))
+    if not matches:
+        return None
+    # Use the last explicit version mentioned in the message if multiple appear (e.g. "v1 approved, check v2").
+    last = matches[-1]
+    num = last.group(1) or last.group(2)
+    return f"v{int(num)}" if num else None
+
+
+def detect_all_content_versions(text: str) -> list[str]:
+    """Return all distinct explicit version markers mentioned in a text string, in order."""
+    versions: list[str] = []
+    for match in _VERSION_RE.finditer(text):
+        num = match.group(1) or match.group(2)
+        if num:
+            tag = f"v{int(num)}"
+            if tag not in versions:
+                versions.append(tag)
+    return versions
 
 
 def parse_transcript(raw_transcript: str) -> list[ParsedMessage]:
@@ -83,6 +151,8 @@ def parse_transcript(raw_transcript: str) -> list[ParsedMessage]:
                     f"Line {line_num} has no message text after '{speaker}:'."
                 )
 
+            role, has_authority = classify_speaker_role(speaker)
+            version = detect_content_version(text)
             msg_index = len(messages)
             messages.append(
                 ParsedMessage(
@@ -90,6 +160,9 @@ def parse_transcript(raw_transcript: str) -> list[ParsedMessage]:
                     index=msg_index,
                     timestamp=timestamp,
                     speaker=speaker,
+                    speaker_role=role,
+                    has_approval_authority=has_authority,
+                    content_version=version,
                     text=text,
                     raw_line=raw_line.rstrip("\r\n"),
                 )
@@ -117,9 +190,11 @@ def parse_transcript(raw_transcript: str) -> list[ParsedMessage]:
 
         # Otherwise treat as a multi-line continuation of the preceding WhatsApp message
         previous = messages[-1]
+        combined_text = f"{previous.text}\n{stripped}"
         messages[-1] = previous.model_copy(
             update={
-                "text": f"{previous.text}\n{stripped}",
+                "text": combined_text,
+                "content_version": detect_content_version(combined_text) or previous.content_version,
                 "raw_line": f"{previous.raw_line}\n{raw_line.rstrip(chr(13) + chr(10))}",
             }
         )

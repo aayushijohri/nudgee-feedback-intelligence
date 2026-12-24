@@ -19,7 +19,7 @@ from app.llm_extractor import (
     build_extractor,
 )
 from app.response_generator import build_analyze_response
-from app.schemas import AnalyzeRequest, AnalyzeResponse, ErrorDetail, HealthResponse
+from app.schemas import AnalyzeRequest, AnalyzeResponse, ErrorDetail, HealthResponse, ProviderMetadata
 from app.state_resolver import InvalidSourceReferenceError, resolve_feedback_state
 from app.transcript_parser import TranscriptParseError, parse_transcript
 
@@ -36,8 +36,8 @@ def create_app(
     """Application factory enabling clean dependency injection during tests."""
     app = FastAPI(
         title="Nudgee Feedback Intelligence API",
-        version="1.0.0",
-        description="WhatsApp reel feedback interpreter with deterministic intent resolution.",
+        version="2.0.0",
+        description="WhatsApp reel feedback interpreter with deterministic intent resolution and Gemini/Groq fallback.",
     )
 
     settings = get_settings()
@@ -75,14 +75,31 @@ def create_app(
 
     @app.get("/health", response_model=HealthResponse)
     def health(cfg: Settings = Depends(get_settings)) -> HealthResponse:
-        """Report service readiness and whether Gemini or Demo mode is active."""
+        """Report service readiness, configured providers, and active execution mode."""
+        is_groq = cfg.has_groq_key
         is_gemini = cfg.has_gemini_key
+        if is_groq:
+            mode = "groq"
+            model = cfg.groq_model
+            fallback_model = cfg.gemini_model if cfg.fallback_enabled else None
+        elif is_gemini:
+            mode = "gemini"
+            model = cfg.gemini_model
+            fallback_model = None
+        else:
+            mode = "demo"
+            model = DEMO_MODEL_NAME
+            fallback_model = None
+
         return HealthResponse(
             status="ok",
-            mode="gemini" if is_gemini else "demo",
-            demo_mode=not is_gemini,
+            mode=mode,  # type: ignore[arg-type]
+            demo_mode=(mode == "demo"),
             gemini_configured=is_gemini,
-            model=cfg.gemini_model if is_gemini else DEMO_MODEL_NAME,
+            groq_configured=is_groq,
+            fallback_enabled=cfg.fallback_enabled,
+            model=model,
+            fallback_model=fallback_model,
             prompt_version=PROMPT_VERSION,
         )
 
@@ -108,13 +125,19 @@ def create_app(
             extraction = extractor.extract(messages)
             resolved = resolve_feedback_state(messages, extraction)
         except LLMExtractionError as exc:
-            logger.error("Extraction failed [%s]: %s", exc.error_code, exc)
+            logger.error(
+                "Extraction failed [%s] providers=%s: %s",
+                exc.error_code,
+                exc.attempted_providers,
+                exc,
+            )
             raise HTTPException(
                 status_code=exc.status_code,
                 detail=ErrorDetail(
                     error_code=exc.error_code,
                     message=str(exc),
                     details=exc.details,
+                    attempted_providers=exc.attempted_providers,
                 ).model_dump(),
             ) from exc
         except InvalidSourceReferenceError as exc:
@@ -128,12 +151,16 @@ def create_app(
                 ).model_dump(),
             ) from exc
 
+        raw_meta = getattr(extractor, "last_metadata", None)
+        provider_metadata = raw_meta if isinstance(raw_meta, ProviderMetadata) else None
+
         return build_analyze_response(
             resolved=resolved,
             parsed_messages=messages,
             mode=extractor.mode,  # type: ignore[arg-type]
             model_name=extractor.model_name,
             prompt_version=PROMPT_VERSION,
+            provider_metadata=provider_metadata,
         )
 
     return app
